@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Writing Quiz</title>
+  <!-- Cute rounded fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Floating background doodles -->
+  <div class="bg-doodles" aria-hidden="true">
+    <span class="doodle d1">☀️</span>
+    <span class="doodle d2">✏️</span>
+    <span class="doodle d3">🌱</span>
+    <span class="doodle d4">⭐</span>
+    <span class="doodle d5">🐝</span>
+    <span class="doodle d6">📝</span>
+  </div>
+
+  <div class="app-wrapper">
+    <!-- Top bar -->
+    <header class="top-bar">
+      <div class="brand-pill">🌻 English Writing Quiz</div>
+      <div class="top-actions">
+        <span id="player-badge" class="player-badge hidden"></span>
+        <button id="sound-toggle" class="icon-btn" type="button" title="Toggle Sound">
+          🔊 Sound On
+        </button>
+      </div>
+    </header>
+
+    <!-- SCREEN 1: LOGIN / START -->
+    <main id="start-screen" class="card">
+      <div class="hero-icon">🐣✏️🌿</div>
+      <h1 class="main-title">English Writing Quiz</h1>
+      <p class="subtitle">
+        Form 5 Edition • <strong>Health &amp; Environment</strong>
+      </p>
+
+      <div class="info-chips">
+        <span class="chip">📘 15 Format MCQs</span>
+        <span class="chip">✍️ 10 Fill-in-the-Blanks</span>
+        <span class="chip">⏰ Untimed</span>
+      </div>
+
+      <form id="login-form" class="login-box">
+        <label for="username-input" class="input-label">Enter your username to start:</label>
+        <input
+          type="text"
+          id="username-input"
+          class="cute-input"
+          placeholder="e.g. Sarah_5A"
+          maxlength="20"
+          autocomplete="off"
+          required
+        />
+        <p id="login-error" class="error-msg hidden">Please type a username first! 🐝</p>
+        <button type="submit" class="btn btn-primary btn-large">
+          Start Quiz! 🚀
+        </button>
+      </form>
+
+      <!-- Mini Leaderboard Preview -->
+      <section class="mini-leaderboard">
+        <h2>🏆 Current Top Writers</h2>
+        <div id="start-leaderboard-list" class="leaderboard-list"></div>
+      </section>
+    </main>
+
+    <!-- SCREEN 2: QUIZ GAMEPLAY -->
+    <section id="quiz-screen" class="card hidden">
+      <!-- Cute Progress Bar -->
+      <div class="progress-header">
+        <span id="part-badge" class="part-badge">Part 1: Writing Formats</span>
+        <span id="question-counter" class="counter-badge">Question 1 / 25</span>
+      </div>
+
+      <div class="progress-track" aria-label="Quiz progress">
+        <div id="progress-fill" class="progress-fill" style="width: 0%">
+          <span class="progress-bee" aria-hidden="true">🐝</span>
+        </div>
+      </div>
+
+      <!-- Score pill -->
+      <div class="live-stats">
+        <span>⭐ Score: <strong id="live-score">0</strong></span>
+        <span id="category-tag" class="category-tag">Format</span>
+      </div>
+
+      <!-- Question Area -->
+      <div class="question-box">
+        <h2 id="question-text" class="question-text"></h2>
+        <p id="question-hint" class="question-hint hidden"></p>
+      </div>
+
+      <!-- Multiple Choice Options -->
+      <div id="mcq-container" class="options-grid hidden"></div>
+
+      <!-- Fill in the Blank Input -->
+      <div id="blank-container" class="blank-box hidden">
+        <div class="blank-input-row">
+          <input
+            type="text"
+            id="blank-input"
+            class="cute-input"
+            placeholder="Type your answer here..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button id="check-blank-btn" type="button" class="btn btn-primary">
+            Check ✅
+          </button>
+        </div>
+        <p id="blank-warning" class="error-msg hidden">Type a word before checking! ✏️</p>
+      </div>
+
+      <!-- Instant Feedback Box -->
+      <div id="feedback-box" class="feedback-box hidden">
+        <div class="feedback-header">
+          <span id="feedback-icon" class="feedback-icon"></span>
+          <strong id="feedback-title"></strong>
+        </div>
+        <p id="feedback-correct-answer" class="feedback-answer hidden"></p>
+        <p id="feedback-explanation" class="feedback-explanation"></p>
+        <button id="next-btn" type="button" class="btn btn-primary next-btn">
+          Next Question ➡️
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: RESULTS, LEADERBOARD & ERROR LOG -->
+    <section id="result-screen" class="card hidden">
+      <div class="result-banner">
+        <div id="result-emoji" class="hero-icon">🎉🏆🌻</div>
+        <h1 class="main-title">Quiz Complete!</h1>
+        <p id="result-greeting" class="subtitle"></p>
+
+        <div class="score-summary">
+          <div class="score-bubble">
+            <span class="score-label">Your Score</span>
+            <span id="final-score" class="score-big">0 / 25</span>
+          </div>
+          <div class="score-bubble">
+            <span class="score-label">Accuracy</span>
+            <span id="final-percent" class="score-big">0%</span>
+          </div>
+          <div class="score-bubble">
+            <span class="score-label">Your Rank</span>
+            <span id="final-rank" class="score-big">#1</span>
+          </div>
+        </div>
+
+        <p id="result-message" class="result-message"></p>
+
+        <div class="result-actions">
+          <button id="play-again-btn" type="button" class="btn btn-primary">
+            Play Again 🔄
+          </button>
+          <button id="switch-user-btn" type="button" class="btn btn-secondary">
+            Switch User 👤
+          </button>
+        </div>
+      </div>
+
+      <!-- Overall Ranking Leaderboard -->
+      <div class="result-section">
+        <h2>🏆 Overall Ranking</h2>
+        <div id="final-leaderboard-list" class="leaderboard-list"></div>
+      </div>
+
+      <!-- Full Review / Error Log -->
+      <div class="result-section">
+        <div class="review-header">
+          <h2>📒 Error Log &amp; Answer Review</h2>
+          <div class="review-tabs">
+            <button id="tab-errors" type="button" class="tab-btn active">
+              ❌ Mistakes Only (<span id="mistake-count">0</span>)
+            </button>
+            <button id="tab-all" type="button" class="tab-btn">
+              📋 All 25 Questions
+            </button>
+          </div>
+        </div>
+
+        <div id="review-list" class="review-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
